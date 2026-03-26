@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #ddb7ff;
+  --color-primary-container: #b76dff;
+  --color-secondary: #4cd7f6;
+  --color-secondary-container: #03b5d3;
+  --color-tertiary: #ffafd3;
+  --color-background: #131313;
+  --color-surface: #131313;
+  --color-surface-dim: #131313;
+  --color-surface-container: #201f1f;
+  --color-surface-container-low: #1c1b1b;
+  --color-surface-container-high: #2a2a2a;
+  --color-surface-container-highest: #353534;
+  --color-surface-bright: #3a3939;
+  --color-on-background: #e5e2e1;
+  --color-on-surface: #e5e2e1;
+  --color-on-surface-variant: #cfc2d6;
+  --color-outline-variant: #4d4354;
+
+  --font-display: 'Manrope', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--color-on-background);
+  }
+}
+
+/* Custom utilities for the "Neon Nocturne" design */
+@layer utilities {
+  .glass-panel {
+    @apply bg-surface-container/60 backdrop-blur-xl border border-outline-variant/15;
+  }
+  
+  .glass-floating {
+    @apply bg-surface-bright/70 backdrop-blur-2xl shadow-[0_8px_32px_rgba(76,215,246,0.08)] border border-white/5;
+  }
+
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-primary to-primary-container;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-br from-primary to-primary-container text-surface-dim font-semibold px-6 py-3 rounded-full hover:opacity-90 transition-opacity;
+  }
+  
+  .btn-glass {
+    @apply bg-surface-container-high/40 backdrop-blur-md border border-outline-variant/15 text-on-surface px-6 py-3 rounded-full hover:bg-surface-container-high/60 transition-colors;
+  }
+  
+  .glow-cyan {
+    box-shadow: 0 0 24px 0 rgba(76, 215, 246, 0.15);
+  }
+  
+  .glow-purple {
+    box-shadow: 0 0 24px 0 rgba(221, 183, 255, 0.15);
+  }
+}
+
+/* Custom Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-container);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-outline-variant);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-container);
+}

@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+backend/uploads/
+backend/temp/
+backend/outputs/
+backend/test_outputs/
+backend/api_smoke_output.wav
+backend/pytest312.log
+backend/models/*.onnx
+backend/models/*.bin
